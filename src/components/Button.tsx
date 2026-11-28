@@ -15,7 +15,8 @@ const Button: React.FC<ButtonProps> = ({ children, link }) => {
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="relative z-10 block bg-neutral-800 text-white px-5 py-3 rounded-md border-2 border-neutral-700 hover:border-[var(--tint)] hover:text-[var(--tint)] transition-all duration-300 font-medium text-sm sm:text-base text-center"
+        className="relative z-10 block px-5 py-3 rounded-md border-2 hover:border-[var(--tint)] hover:text-[var(--tint)] transition-all duration-300 font-medium text-sm sm:text-base text-center"
+        style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-base)', borderColor: 'var(--border-subtle)' }}
       >
         {children}
       </a>

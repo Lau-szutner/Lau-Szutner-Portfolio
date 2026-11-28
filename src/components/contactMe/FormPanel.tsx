@@ -39,7 +39,7 @@ const FormPanel: React.FC = () => {
 
   return (
     <div className="flex flex-col w-full">
-      <h3 className="text-2xl font-bold mb-4 text-left text-white">Send a Message</h3>
+      <h3 className="text-2xl font-bold mb-4 text-left" style={{ color: 'var(--text-base)' }}>Send a Message</h3>
 
       <Container>
         <form
@@ -50,7 +50,8 @@ const FormPanel: React.FC = () => {
           <div className="w-full">
             <label
               htmlFor="name"
-              className="block text-sm font-semibold mb-1 text-left text-gray-300"
+              className="block text-sm font-semibold mb-1 text-left"
+              style={{ color: 'var(--text-secondary)' }}
             >
               Your Name
             </label>
@@ -59,7 +60,8 @@ const FormPanel: React.FC = () => {
               name="name"
               type="text"
               required
-              className="w-full px-4 py-2.5 bg-neutral-900 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-[var(--tint)] transition"
+              className="theme-input w-full px-4 py-2.5 rounded-lg focus:outline-none focus:border-[var(--tint)] transition"
+              style={{ backgroundColor: 'var(--input-bg)', color: 'var(--text-base)', borderColor: 'var(--border-subtle)', border: '1px solid var(--border-subtle)' }}
               placeholder="John Doe"
             />
           </div>
@@ -67,7 +69,8 @@ const FormPanel: React.FC = () => {
           <div className="w-full">
             <label
               htmlFor="email"
-              className="block text-sm font-semibold mb-1 text-left text-gray-300"
+              className="block text-sm font-semibold mb-1 text-left"
+              style={{ color: 'var(--text-secondary)' }}
             >
               Your Email
             </label>
@@ -76,7 +79,8 @@ const FormPanel: React.FC = () => {
               name="email"
               type="email"
               required
-              className="w-full px-4 py-2.5 bg-neutral-900 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-[var(--tint)] transition"
+              className="theme-input w-full px-4 py-2.5 rounded-lg focus:outline-none focus:border-[var(--tint)] transition"
+              style={{ backgroundColor: 'var(--input-bg)', color: 'var(--text-base)', borderColor: 'var(--border-subtle)', border: '1px solid var(--border-subtle)' }}
               placeholder="john@example.com"
             />
           </div>
@@ -84,7 +88,8 @@ const FormPanel: React.FC = () => {
           <div className="w-full">
             <label
               htmlFor="message"
-              className="block text-sm font-semibold mb-1 text-left text-gray-300"
+              className="block text-sm font-semibold mb-1 text-left"
+              style={{ color: 'var(--text-secondary)' }}
             >
               Message
             </label>
@@ -93,7 +98,8 @@ const FormPanel: React.FC = () => {
               name="message"
               required
               rows={4}
-              className="w-full px-4 py-2.5 bg-neutral-900 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-[var(--tint)] transition resize-none"
+              className="theme-input w-full px-4 py-2.5 rounded-lg focus:outline-none focus:border-[var(--tint)] transition resize-none"
+              style={{ backgroundColor: 'var(--input-bg)', color: 'var(--text-base)', borderColor: 'var(--border-subtle)', border: '1px solid var(--border-subtle)' }}
               placeholder="Your message here..."
             ></textarea>
           </div>

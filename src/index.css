@@ -14,9 +14,10 @@ html, body {
 }
 
 body {
-  background: oklch(20.5% 0 0);
+  background: var(--bg-base, oklch(20.5% 0 0));
   font-family: 'Bai Jamjuree', sans-serif;
-  color: #ffffff;
+  color: var(--text-base, #ffffff);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .bg-primary {

@@ -40,9 +40,47 @@
   opacity: 0.5;
 } */
 
+/* ============================================================
+   THEME SYSTEM
+   Default: dark. Light theme activated via [data-theme="light"] on <html>.
+   ============================================================ */
+
 :root {
   --tint: #00ffea;
   /* --tint: #ea00ff; */
+
+  /* Dark theme tokens (default) */
+  --bg-base:        #141414;
+  --bg-nav:         #171717;
+  --bg-surface:     #262626;   /* neutral-800 */
+  --bg-surface-2:   #171717;   /* neutral-900 */
+  --bg-surface-3:   rgba(23,23,23,0.6); /* neutral-900/60 */
+  --border-subtle:  #404040;   /* neutral-700 */
+  --border-base:    #262626;   /* neutral-800 */
+  --text-base:      #ffffff;
+  --text-muted:     #9ca3af;   /* gray-400 */
+  --text-secondary: #d1d5db;   /* gray-300 */
+  --placeholder:    #737373;   /* neutral-500 */
+  --input-bg:       #0a0a0a;   /* neutral-950-ish */
+  --skill-hover-bg: #404040;   /* neutral-700 */
+}
+
+[data-theme="light"] {
+  --tint: #d92638;
+
+  --bg-base:        #f5f2eb;
+  --bg-nav:         #edeae2;
+  --bg-surface:     #e8e4da;
+  --bg-surface-2:   #dedad0;
+  --bg-surface-3:   rgba(222,218,208,0.6);
+  --border-subtle:  #c5bfb0;
+  --border-base:    #d6d1c7;
+  --text-base:      #1a1a1a;
+  --text-muted:     #6b6560;
+  --text-secondary: #4a453e;
+  --placeholder:    #9e9890;
+  --input-bg:       #f0ece3;
+  --skill-hover-bg: #d6d1c7;
 }
 
 @keyframes spin {
@@ -111,4 +149,137 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* ============================================================
+   GLOBAL THEME OVERRIDES
+   These override hardcoded Tailwind/inline classes using CSS
+   variables so the light theme propagates without touching JSX.
+   ============================================================ */
+
+/* Body */
+body {
+  background-color: var(--bg-base) !important;
+  color: var(--text-base) !important;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* App wrapper */
+[data-theme="light"] .app-root {
+  background-color: var(--bg-base);
+  color: var(--text-base);
+}
+
+/* Navbar */
+[data-theme="light"] nav.navbar {
+  background-color: var(--bg-nav);
+  border-color: var(--border-base);
+  color: var(--text-base);
+}
+[data-theme="light"] nav.navbar a,
+[data-theme="light"] nav.navbar button {
+  color: var(--text-base);
+}
+
+/* Surface cards (bg-neutral-800) */
+[data-theme="light"] .theme-surface {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-base) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Surface-2 (bg-neutral-900) */
+[data-theme="light"] .theme-surface-2 {
+  background-color: var(--bg-surface-2) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Inner surfaces (bg-neutral-700/60) */
+[data-theme="light"] .theme-surface-skill {
+  background-color: var(--bg-surface-2) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Text muted */
+[data-theme="light"] .theme-text-muted {
+  color: var(--text-muted) !important;
+}
+[data-theme="light"] .theme-text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+/* Inputs & Textareas */
+[data-theme="light"] .theme-input {
+  background-color: var(--input-bg) !important;
+  color: var(--text-base) !important;
+  border-color: var(--border-subtle) !important;
+}
+[data-theme="light"] .theme-input::placeholder {
+  color: var(--placeholder) !important;
+}
+
+/* Footer border */
+[data-theme="light"] footer {
+  border-color: var(--border-base) !important;
+  color: var(--text-muted) !important;
+}
+
+/* Selection */
+[data-theme="light"] ::selection {
+  background-color: var(--tint);
+  color: #ffffff;
+}
+
+/* Mobile menu */
+[data-theme="light"] .navbar-mobile {
+  background-color: var(--bg-nav);
+  border-color: var(--border-base);
+}
+[data-theme="light"] .navbar-mobile a {
+  color: var(--text-base);
+  border-color: var(--border-subtle);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-base);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.theme-toggle:hover {
+  border-color: var(--tint);
+  color: var(--tint);
+}
+
+/* Line card bg for profile photo */
+[data-theme="light"] .line {
+  background: var(--bg-surface);
+}
+
+/* Contact icon bubbles */
+[data-theme="light"] .contact-icon-bubble {
+  background-color: var(--bg-surface-2) !important;
+  border-color: var(--border-subtle) !important;
+}
+[data-theme="light"] .contact-socials-btn {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-secondary) !important;
+}
+[data-theme="light"] .contact-socials-btn:hover {
+  background-color: var(--border-subtle) !important;
+}
+[data-theme="light"] .contact-connect-box {
+  background-color: var(--bg-surface-3) !important;
+  border-color: var(--border-subtle) !important;
 }

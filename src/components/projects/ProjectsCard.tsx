@@ -14,8 +14,14 @@ const ProjectCard: React.FC<ProjectProps> = ({
       {/* Glow de fondo */}
       <div className="absolute inset-0 rounded-xl bg-[var(--tint)] opacity-0 group-hover:opacity-40 blur-xl transition-opacity duration-300 z-0 pointer-events-none"></div>
 
-      <div className="relative z-10 bg-neutral-800 text-white p-5 sm:p-7 md:p-8 rounded-xl border-2 border-neutral-700 hover:border-[var(--tint)] grid gap-6 md:gap-8 md:grid-cols-2 transition-all duration-300">
-        <div className="flex items-center justify-center bg-neutral-900/50 rounded-lg p-2 overflow-hidden">
+      <div
+        className="relative z-10 p-5 sm:p-7 md:p-8 rounded-xl border-2 hover:border-[var(--tint)] grid gap-6 md:gap-8 md:grid-cols-2 transition-all duration-300"
+        style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-base)', borderColor: 'var(--border-subtle)' }}
+      >
+        <div
+          className="flex items-center justify-center rounded-lg p-2 overflow-hidden"
+          style={{ backgroundColor: 'var(--bg-surface-2)' }}
+        >
           <img
             src={image}
             alt={title}
@@ -26,12 +32,12 @@ const ProjectCard: React.FC<ProjectProps> = ({
 
         <div className="flex flex-col justify-between gap-6">
           <div className="flex flex-col gap-3">
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{title}</h3>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{body}</p>
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: 'var(--text-base)' }}>{title}</h3>
+            <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{body}</p>
           </div>
 
           <div>
-            <p className="font-semibold text-sm text-gray-300 mb-3">Technologies used:</p>
+            <p className="font-semibold text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>Technologies used:</p>
             <ul className="flex flex-wrap gap-3 items-center">
               {skills.map((skill, index) => {
                 const Icon = icons[skill.iconName];
@@ -41,7 +47,8 @@ const ProjectCard: React.FC<ProjectProps> = ({
                 return (
                   <li
                     key={index}
-                    className="flex items-center justify-center p-2 rounded-md bg-neutral-700/60 hover:bg-neutral-700 transition"
+                    className="flex items-center justify-center p-2 rounded-md transition"
+                    style={{ backgroundColor: 'var(--bg-surface-2)' }}
                     title={skill.label}
                   >
                     {Icon ? (
@@ -60,7 +67,8 @@ const ProjectCard: React.FC<ProjectProps> = ({
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full bg-neutral-700 hover:bg-neutral-600 text-white text-center font-medium py-2.5 px-4 rounded-lg transition-transform duration-200 hover:scale-[1.02] active:scale-95 text-sm sm:text-base flex items-center justify-center"
+              className="w-full text-center font-medium py-2.5 px-4 rounded-lg transition-transform duration-200 hover:scale-[1.02] active:scale-95 text-sm sm:text-base flex items-center justify-center hover:opacity-90"
+              style={{ backgroundColor: 'var(--bg-surface-2)', color: 'var(--text-base)' }}
             >
               GitHub
             </a>

@@ -9,7 +9,10 @@ import Skills from './components/skills/Skills';
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#141414] text-white flex flex-col selection:bg-[var(--tint)] selection:text-black">
+    <div
+      className="app-root min-h-screen flex flex-col selection:bg-[var(--tint)] selection:text-black"
+      style={{ backgroundColor: 'var(--bg-base)', color: 'var(--text-base)' }}
+    >
       <Navbar />
       <main className="flex-1 w-full flex flex-col items-center">
         <Header />
@@ -19,7 +22,10 @@ function App() {
         <GitHubStats />
         <ContacMe />
       </main>
-      <footer className="w-full border-t border-neutral-800 py-6 text-center text-sm text-gray-500">
+      <footer
+        className="w-full py-6 text-center text-sm border-t"
+        style={{ borderColor: 'var(--border-base)', color: 'var(--text-muted)' }}
+      >
         <p>© {new Date().getFullYear()} Lautaro Fernández Szutner. All rights reserved.</p>
       </footer>
     </div>
