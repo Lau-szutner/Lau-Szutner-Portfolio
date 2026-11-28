@@ -4,7 +4,7 @@ import { portfolioData } from '../data/data';
 
 const Skills: React.FC = () => {
   const skills = portfolioData.skills;
-  const begginer = portfolioData.skillsBegginer;
+  // const begginer = portfolioData.skillsBegginer;
 
   return (
     <section
@@ -47,8 +47,13 @@ const Skills: React.FC = () => {
               <div key={index} className="relative group text-center">
                 <div className="absolute inset-0 rounded-md bg-[var(--tint)] opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-300 z-0 pointer-events-none"></div>
 
-                <div className="relative z-10 p-4 sm:p-5 rounded-md border-2 hover:border-[var(--tint)] flex justify-center items-center transition-all duration-300"
-                  style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-base)', borderColor: 'var(--border-subtle)' }}
+                <div
+                  className="relative z-10 p-4 sm:p-5 rounded-md border-2 hover:border-[var(--tint)] flex justify-center items-center transition-all duration-300"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-base)',
+                    borderColor: 'var(--border-subtle)',
+                  }}
                 >
                   {IconComponent ? (
                     <IconComponent className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16" />
@@ -112,11 +117,24 @@ const ServicesContainer: React.FC<ServicesContainerProps> = ({
     <div className="relative group w-full flex">
       <div className="absolute inset-0 rounded-md bg-[var(--tint)] opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-300 z-0 pointer-events-none"></div>
 
-      <div className="relative z-10 p-6 rounded-md border-2 hover:border-[var(--tint)] transition-all duration-300 flex flex-col justify-center w-full"
-        style={{ backgroundColor: 'var(--bg-surface)', color: 'var(--text-base)', borderColor: 'var(--border-subtle)' }}
+      <div
+        className="relative z-10 p-6 rounded-md border-2 hover:border-[var(--tint)] transition-all duration-300 flex flex-col justify-center w-full"
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          color: 'var(--text-base)',
+          borderColor: 'var(--border-subtle)',
+        }}
       >
-        <h3 className="text-xl font-semibold mb-2" style={{ color: 'var(--text-base)' }}>{title}</h3>
-        <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+        <h3
+          className="text-xl font-semibold mb-2"
+          style={{ color: 'var(--text-base)' }}
+        >
+          {title}
+        </h3>
+        <p
+          className="text-sm sm:text-base leading-relaxed"
+          style={{ color: 'var(--text-secondary)' }}
+        >
           {body}
         </p>
       </div>
