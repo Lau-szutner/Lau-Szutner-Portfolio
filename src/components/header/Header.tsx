@@ -3,66 +3,65 @@ import Tilt from 'react-parallax-tilt';
 import { useState, useEffect } from 'react';
 import { portfolioData } from '../data/data.ts';
 
-const INITIAL_SCALE_PHOTO = 1
-const LARGE_SCREEN_WIDTH = 1500;
-const SCALE_LARGE_SCREEN = 1.5;
-const SCALE_SMALL_SCREEN = 1.3;
+const LARGE_SCREEN_WIDTH = 1024;
+const SCALE_LARGE_SCREEN = 1.15;
+const SCALE_SMALL_SCREEN = 1.05;
 
-const { name, title, profileImage } = portfolioData.personalInfo
-const { github, linkedin, email} = portfolioData.personalInfo.socialLinks 
+const { name, title, profileImage } = portfolioData.personalInfo;
+const { github, linkedin, email } = portfolioData.personalInfo.socialLinks;
 
 function Header() {
-  const [scalePhoto, setScalePhoto] = useState(INITIAL_SCALE_PHOTO); 
+  const [scalePhoto, setScalePhoto] = useState(1);
 
   useEffect(() => {
-    const handlePhotoResize = () => { 
-      if (window.innerWidth > LARGE_SCREEN_WIDTH) { 
-        setScalePhoto(SCALE_LARGE_SCREEN); 
+    const handlePhotoResize = () => {
+      if (window.innerWidth >= LARGE_SCREEN_WIDTH) {
+        setScalePhoto(SCALE_LARGE_SCREEN);
       } else {
-        setScalePhoto(SCALE_SMALL_SCREEN); 
+        setScalePhoto(SCALE_SMALL_SCREEN);
       }
     };
 
-    handlePhotoResize(); 
+    handlePhotoResize();
     window.addEventListener('resize', handlePhotoResize);
     return () => window.removeEventListener('resize', handlePhotoResize);
   }, []);
 
   return (
     <header
-      className="h-fit overflow-hidden background py-30 grid place-items-center"
+      className="min-h-screen overflow-hidden py-24 sm:py-28 md:py-32 px-5 sm:px-8 grid place-items-center"
       id="Home"
     >
-      <div className="grid md:grid-cols-2 place-items-center h-full lg:w-11/12 md:w-9/12 gap-15">
-        <div className="grid gap-5">
-          <div className="text-5xl md:text-6xl lg:text-7xl mb-6">
+      <div className="grid md:grid-cols-2 place-items-center w-full max-w-6xl gap-10 lg:gap-16">
+        <div className="flex flex-col items-center md:items-start text-center md:text-left gap-4 w-full">
+          <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light">
             <p>
-              <span className="text-[var(--tint)]">Hey there! </span>
+              <span className="text-[var(--tint)] font-semibold">Hey there! </span>
               I'm
             </p>
           </div>
-          <div className="text-5xl md:text-6xl lg:text-7xl font-bold">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold">
+          <div>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight">
               {name.split(' ').map((textPart, textPartId) => (
-                <p key={textPartId}>{textPart}</p>
+                <span key={textPartId} className="block">{textPart}</span>
               ))}
-              <p className="text-xl text-gray-400 font-light my-5">{title}</p>
             </h1>
+            <p className="text-lg sm:text-xl text-gray-400 font-light mt-4">{title}</p>
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center md:justify-start gap-3 sm:gap-4 mt-4 w-full">
             <Button link={github}>Github</Button>
-            <Button link={linkedin}>Linkedin</Button>
+            <Button link={linkedin}>LinkedIn</Button>
             <Button link={email}>Email</Button>
           </div>
         </div>
 
-        <div className="flex flex-col items-center">
-          <Tilt tiltReverse={false} scale={scalePhoto}>
+        <div className="flex flex-col items-center justify-center w-full mt-6 md:mt-0">
+          <Tilt tiltReverse={false} scale={scalePhoto} className="flex justify-center">
             <div className="line">
               <img
                 src={profileImage}
-                alt="Foto de perfil"
-                className="rounded-lg cursor-pointer"
+                alt={`Foto de perfil de ${name}`}
+                className="rounded-lg cursor-pointer block"
               />
             </div>
           </Tilt>

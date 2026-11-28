@@ -10,7 +10,6 @@ const FormPanel: React.FC = () => {
 
     const currentTime = new Date().toLocaleString(); // para la variable {{time}}
 
-    // Agregamos dinámicamente un campo hidden para time
     const form = formRef.current;
     if (!form) return;
 
@@ -35,24 +34,23 @@ const FormPanel: React.FC = () => {
       alert('Hubo un error al enviar el mensaje ❌');
     }
 
-    // Limpieza del campo hidden
     form.removeChild(hiddenInput);
   };
 
   return (
     <div className="flex flex-col w-full">
-      <h3 className="text-2xl font-bold mb-6 text-left">Send a Message</h3>
+      <h3 className="text-2xl font-bold mb-4 text-left text-white">Send a Message</h3>
 
       <Container>
         <form
           ref={formRef}
           onSubmit={handleSubmit}
-          className="w-full grid place-items-center gap-5"
+          className="w-full flex flex-col gap-4"
         >
           <div className="w-full">
             <label
               htmlFor="name"
-              className="block text-sm font-bold mb-2 text-left pl-2"
+              className="block text-sm font-semibold mb-1 text-left text-gray-300"
             >
               Your Name
             </label>
@@ -61,7 +59,7 @@ const FormPanel: React.FC = () => {
               name="name"
               type="text"
               required
-              className="w-full !box-border px-4 py-3 border border-darktech-border rounded-lg focus:outline-none focus:ring-2 focus:ring-darktech-neon-green/50 focus:border-transparent"
+              className="w-full px-4 py-2.5 bg-neutral-900 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-[var(--tint)] transition"
               placeholder="John Doe"
             />
           </div>
@@ -69,7 +67,7 @@ const FormPanel: React.FC = () => {
           <div className="w-full">
             <label
               htmlFor="email"
-              className="block text-sm font-bold mb-2 text-left pl-2"
+              className="block text-sm font-semibold mb-1 text-left text-gray-300"
             >
               Your Email
             </label>
@@ -78,7 +76,7 @@ const FormPanel: React.FC = () => {
               name="email"
               type="email"
               required
-              className="w-full !box-border px-4 py-3 border border-darktech-border rounded-lg focus:outline-none focus:ring-2 focus:ring-darktech-neon-green/50 focus:border-transparent"
+              className="w-full px-4 py-2.5 bg-neutral-900 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-[var(--tint)] transition"
               placeholder="john@example.com"
             />
           </div>
@@ -86,7 +84,7 @@ const FormPanel: React.FC = () => {
           <div className="w-full">
             <label
               htmlFor="message"
-              className="block text-sm font-bold mb-2 text-left pl-2"
+              className="block text-sm font-semibold mb-1 text-left text-gray-300"
             >
               Message
             </label>
@@ -94,17 +92,16 @@ const FormPanel: React.FC = () => {
               id="message"
               name="message"
               required
-              rows={5}
-              className="w-full !box-border px-4 py-3 border border-darktech-border rounded-lg focus:outline-none focus:ring-2 focus:ring-darktech-neon-green/50 focus:border-transparent"
+              rows={4}
+              className="w-full px-4 py-2.5 bg-neutral-900 border border-neutral-700 rounded-lg text-white placeholder-neutral-500 focus:outline-none focus:border-[var(--tint)] transition resize-none"
               placeholder="Your message here..."
             ></textarea>
           </div>
 
           <button
             type="submit"
-            className="w-full py-3 px-6 flex items-center justify-center gap-2 bg-gradient-to-r from-darktech-neon-green to-darktech-holo-cyan text-darktech-background font-bold rounded-lg transition-transform duration-300 hover:scale-[1.02] disabled:opacity-70"
+            className="w-full py-3 px-6 flex items-center justify-center gap-2 bg-[var(--tint)] text-neutral-950 font-bold rounded-lg transition-transform duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer mt-2"
           >
-            {/* Send Icon */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="18"
@@ -115,7 +112,6 @@ const FormPanel: React.FC = () => {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="lucide lucide-send"
             >
               <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
               <path d="m21.854 2.147-10.94 10.939"></path>

@@ -10,51 +10,67 @@ const ProjectCard: React.FC<ProjectProps> = ({
   webUrl,
 }) => {
   return (
-    <div className="!box-border relative group xl:m-10 w-11/12 lg:w-11/12 cursor-pointer">
+    <div className="relative group w-full max-w-4xl mx-auto">
       {/* Glow de fondo */}
-      <div className="absolute inset-0 rounded-md bg-[var(--tint)] opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-300 z-0"></div>
+      <div className="absolute inset-0 rounded-xl bg-[var(--tint)] opacity-0 group-hover:opacity-40 blur-xl transition-opacity duration-300 z-0 pointer-events-none"></div>
 
-      <div className="relative z-10 bg-neutral-800 text-white p-5 rounded-md border-2 border-neutral-700 hover:border-[var(--tint)] grid gap-10 md:grid-cols-2">
-        <img src={image} alt="" className="self-center" />
+      <div className="relative z-10 bg-neutral-800 text-white p-5 sm:p-7 md:p-8 rounded-xl border-2 border-neutral-700 hover:border-[var(--tint)] grid gap-6 md:gap-8 md:grid-cols-2 transition-all duration-300">
+        <div className="flex items-center justify-center bg-neutral-900/50 rounded-lg p-2 overflow-hidden">
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-auto max-h-72 object-contain rounded-md"
+            loading="lazy"
+          />
+        </div>
 
-        <div className="gap-10 grid">
-          <h2 className="text-3xl font-bold">{title}</h2>
-          <p className="cursor-text">{body}</p>
+        <div className="flex flex-col justify-between gap-6">
+          <div className="flex flex-col gap-3">
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{title}</h3>
+            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{body}</p>
+          </div>
 
           <div>
-            <p className="font-bold">Technologies used:</p>
-            <ul className="flex flex-wrap gap-4 mt-10 min-w-0">
+            <p className="font-semibold text-sm text-gray-300 mb-3">Technologies used:</p>
+            <ul className="flex flex-wrap gap-3 items-center">
               {skills.map((skill, index) => {
                 const Icon = icons[skill.iconName];
                 const iconClass =
-                  skill.iconName === 'Bootstrap' ? 'w-14 h-14' : 'w-10 h-10';
+                  skill.iconName === 'Bootstrap' ? 'w-8 h-8 sm:w-10 sm:h-10' : 'w-7 h-7 sm:w-8 sm:h-8';
 
                 return (
-                  <li key={index} className="flex items-center gap-2">
-                    <span className="flex items-center justify-center">
+                  <li
+                    key={index}
+                    className="flex items-center justify-center p-2 rounded-md bg-neutral-700/60 hover:bg-neutral-700 transition"
+                    title={skill.label}
+                  >
+                    {Icon ? (
                       <Icon className={iconClass} />
-                    </span>
-                    {/* <span className="flex items-center">{skill.label}</span> */}
+                    ) : (
+                      <span className="text-xs">{skill.label}</span>
+                    )}
                   </li>
                 );
               })}
             </ul>
           </div>
 
-          <div className="grid w-full gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-4 w-full pt-2">
             <a
               href={githubUrl}
               target="_blank"
-              className="w-full bg-neutral-600 rounded-md flex items-center justify-center py-2 hover:scale-110 transition delay-150 duration-300 ease-in-out hover:bg-neutral-500"
+              rel="noopener noreferrer"
+              className="w-full bg-neutral-700 hover:bg-neutral-600 text-white text-center font-medium py-2.5 px-4 rounded-lg transition-transform duration-200 hover:scale-[1.02] active:scale-95 text-sm sm:text-base flex items-center justify-center"
             >
-              Github
+              GitHub
             </a>
             <a
               href={webUrl}
               target="_blank"
-              className="w-full bg-neutral-600 rounded-md flex items-center justify-center py-2 hover:scale-110 transition delay-150 duration-300 ease-in-out hover:bg-neutral-500"
+              rel="noopener noreferrer"
+              className="w-full bg-[var(--tint)] hover:opacity-90 text-neutral-950 text-center font-semibold py-2.5 px-4 rounded-lg transition-transform duration-200 hover:scale-[1.02] active:scale-95 text-sm sm:text-base flex items-center justify-center"
             >
-              Web
+              Live Demo
             </a>
           </div>
         </div>

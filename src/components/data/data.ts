@@ -12,6 +12,7 @@ import alejandraQueiruga from '../../assets/projects/alejandraQueiruga.png';
 import ticTacToe from '../../assets/projects/ticTacToe.png';
 import clauty from '../../assets/projects/clauty.png';
 import csegPortfolio from '../../assets/projects/cseg-portfolio.png';
+
 type NavLink = {
   label: string;
   id: string;
@@ -76,7 +77,7 @@ export const portfolioData: PortfolioData = {
     name: 'Lautaro Fernández Szutner',
     title: 'Full Stack Developer',
     description: 'Me encanta crear aplicaciones web escalables y eficientes.',
-    profileImage: './profileImage.png',
+    profileImage: './profileImage.jpg',
     socialLinks: {
       github: 'https://github.com/Lau-szutner',
       linkedin:

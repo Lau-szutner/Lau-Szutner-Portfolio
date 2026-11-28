@@ -9,15 +9,20 @@ import Skills from './components/skills/Skills';
 
 function App() {
   return (
-    <>
+    <div className="min-h-screen bg-[#141414] text-white flex flex-col selection:bg-[var(--tint)] selection:text-black">
       <Navbar />
-      <Header />
-      <Skills/>
-      <Projects />
-      <AboutMe />
-      <GitHubStats />
-      <ContacMe />
-    </>
+      <main className="flex-1 w-full flex flex-col items-center">
+        <Header />
+        <Skills />
+        <Projects />
+        <AboutMe />
+        <GitHubStats />
+        <ContacMe />
+      </main>
+      <footer className="w-full border-t border-neutral-800 py-6 text-center text-sm text-gray-500">
+        <p>© {new Date().getFullYear()} Lautaro Fernández Szutner. All rights reserved.</p>
+      </footer>
+    </div>
   );
 }
 
