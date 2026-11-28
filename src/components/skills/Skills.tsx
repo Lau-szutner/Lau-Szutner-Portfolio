@@ -7,9 +7,14 @@ const Skills: React.FC = () => {
   const begginer = portfolioData.skillsBegginer;
 
   return (
-    <section id="Skills" className="w-full py-20 sm:py-24 px-4 sm:px-6 md:px-8 grid place-items-center">
+    <section
+      id="Skills"
+      className="w-full py-20 sm:py-24 px-4 sm:px-6 md:px-8 grid place-items-center"
+    >
       <div className="flex flex-col items-center gap-12 sm:gap-16 w-full max-w-6xl">
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-center w-full">Skills</h2>
+        <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-center w-full">
+          Skills
+        </h2>
 
         {/* Services Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
@@ -39,17 +44,16 @@ const Skills: React.FC = () => {
             const IconComponent = icons[skill as keyof typeof icons];
 
             return (
-              <div
-                key={index}
-                className="relative group text-center"
-              >
+              <div key={index} className="relative group text-center">
                 <div className="absolute inset-0 rounded-md bg-[var(--tint)] opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-300 z-0 pointer-events-none"></div>
 
                 <div className="relative z-10 bg-neutral-800 text-white p-4 sm:p-5 rounded-md border-2 border-neutral-700 hover:border-[var(--tint)] flex justify-center items-center transition-all duration-300">
                   {IconComponent ? (
                     <IconComponent className="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16" />
                   ) : (
-                    <span className="text-xs sm:text-sm text-gray-400 capitalize">{skill}</span>
+                    <span className="text-xs sm:text-sm text-gray-400 capitalize">
+                      {skill}
+                    </span>
                   )}
                 </div>
               </div>
@@ -58,7 +62,7 @@ const Skills: React.FC = () => {
         </div>
 
         {/* Other / Learning Skills */}
-        <div className="flex flex-col items-center gap-6 sm:gap-8 w-full mt-4">
+        {/* <div className="flex flex-col items-center gap-6 sm:gap-8 w-full mt-4">
           <h3 className="text-2xl sm:text-3xl font-bold text-center w-full text-gray-200">
             Intermediate / In Progress
           </h3>
@@ -85,7 +89,7 @@ const Skills: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );
@@ -96,14 +100,19 @@ type ServicesContainerProps = {
   body: string;
 };
 
-const ServicesContainer: React.FC<ServicesContainerProps> = ({ title, body }) => {
+const ServicesContainer: React.FC<ServicesContainerProps> = ({
+  title,
+  body,
+}) => {
   return (
     <div className="relative group w-full flex">
       <div className="absolute inset-0 rounded-md bg-[var(--tint)] opacity-0 group-hover:opacity-50 blur-lg transition-opacity duration-300 z-0 pointer-events-none"></div>
 
       <div className="relative z-10 bg-neutral-800 text-white p-6 rounded-md border-2 border-neutral-700 hover:border-[var(--tint)] transition-all duration-300 flex flex-col justify-center w-full">
         <h3 className="text-xl font-semibold mb-2 text-white">{title}</h3>
-        <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{body}</p>
+        <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+          {body}
+        </p>
       </div>
     </div>
   );
